@@ -107,6 +107,7 @@ const authController = {
 
                 return response.status(200).json({
                     message: 'User authenticated',
+                    token: token,
                     user: {
                         _id: user._id,
                         name: user.name,
