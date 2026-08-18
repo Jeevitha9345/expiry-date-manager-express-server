@@ -51,6 +51,20 @@ router.get('/', productController.getProducts);
 
 /**
  * @swagger
+ * /api/v1/products/lookup/{upcCode}:
+ *   get:
+ *     summary: Lookup product by UPC barcode
+ *     tags: [Products]
+ *     security:
+ *       - cookieAuth: []
+ *     responses:
+ *       200:
+ *         description: Product found by UPC
+ */
+router.get('/lookup/:upcCode', productController.lookupUpc);
+
+/**
+ * @swagger
  * /api/v1/products/{id}:
  *   get:
  *     summary: Get single product by ID
@@ -112,19 +126,5 @@ router.put('/:id', productValidators, productController.updateProduct);
  *         description: Product deleted successfully
  */
 router.delete('/:id', productController.deleteProduct);
-
-/**
- * @swagger
- * /api/v1/products/lookup/{upcCode}:
- *   get:
- *     summary: Lookup product by UPC barcode
- *     tags: [Products]
- *     security:
- *       - cookieAuth: []
- *     responses:
- *       200:
- *         description: Product found by UPC
- */
-router.get('/lookup/:upcCode', productController.lookupUpc);
 
 module.exports = router;
